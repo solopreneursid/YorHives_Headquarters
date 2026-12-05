@@ -29,11 +29,11 @@ export function freeToolsRevenueReadiness(growth,{now=new Date().toISOString()}=
  const base={schemaVersion:1,readOnly:true,source:'https://yorphives.com/api/insights/growth',
   measurement:'first-party aggregate browser events; not independently verified people or advertising',
   available:false,status:'not-connected',observedAt:null,
-  pageViews7d:null,previousPageViews7d:null,sitewidePageViews:true,
+  pageViews7d:null,previousPageViews7d:null,sitewidePageViews:false,trackedRouteScope:'consented_home_and_individual_tools',
   completedActions7d:null,previousCompletedActions7d:null,
   topToolActions:[],topToolPageViews:[],uniqueVisitors:null,adImpressions:null,adSenseEarnings:null,
   currency:null,adsApproved:null,recommendations:[],
-  disclaimer:'Pageviews are sitewide browser-reported events, not unique visitors, free-tool-only traffic, ad impressions or income.'};
+  disclaimer:'Pageviews are optional, consent-gated events on tracked homepage routes and individual tool pages; they are not the total website audience, unique visitors, ad impressions or income.'};
  if(growth?.available!==true||growth.source!==base.source||!Array.isArray(growth.ranked)||
     !Number.isFinite(Date.parse(growth.generatedAt||''))||!Number.isFinite(Date.parse(now)))return {
   ...base,recommendations:[{priority:'important',title:'Confirm first-party activity feed',
@@ -63,7 +63,7 @@ export function freeToolsRevenueReadiness(growth,{now=new Date().toISOString()}=
    nextAction:'Prioritize usability, search metadata, and tool success checks on these pages using verified engagement evidence.'});
  if(c.recent7dCompletedActions===0)recommendations.push({
   priority:'important',title:'Verify Free Tools usage instrumentation',
-  evidence:c.recent7dPageViews+' reported sitewide pageviews and no recorded tool completions in the recent seven-day window.',
+  evidence:c.recent7dPageViews+' consented pageview events on tracked routes and no recorded tool completions in the recent seven-day window.',
   nextAction:'Check a representative tool-completion event end-to-end and confirm privacy protections; do not infer zero tool use from missing completions.'});
  if(!tools.length)recommendations.push({
   priority:'improvement',title:'Wait for meaningful per-tool evidence',
