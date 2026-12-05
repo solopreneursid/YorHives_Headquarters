@@ -17,7 +17,9 @@ const growthFixture={available:true,source:'https://yorphives.com/api/insights/g
 const baseline=freeToolsRevenueReadiness(growthFixture,{now});
 assert.equal(baseline.available,true);
 assert.equal(baseline.pageViews7d,287);
-assert.equal(baseline.sitewidePageViews,true);
+assert.equal(baseline.sitewidePageViews,false);
+assert.equal(baseline.trackedRouteScope,'consented_home_and_individual_tools');
+assert.match(baseline.disclaimer,/consent-gated/);
 assert.equal(baseline.topToolActions.length,0);
 assert.equal(baseline.adSenseEarnings,null);
 assert.equal(baseline.uniqueVisitors,null);
